@@ -3,11 +3,12 @@ import running from "../assets/running-shoes.webp";
 import newArrivals from "../assets/new-arrivals.webp";
 import heroImage from "../assets/hero.webp";
 import "./Home.css";
+import { Link } from "react-router-dom";
 
 const Home = () => {
   return (
-    <main>
-      <section className="hero">
+    <>
+      <section className="hero" id="top">
         <img className="hero-image" src={heroImage} alt="Falling shoes" />
         <div>
           <p>Shoes for every step</p>
@@ -34,29 +35,29 @@ const Home = () => {
 
       <section className="collections" id="collections">
         <div className="cards">
-          <a className="card">
+          <Link to="/products" className="card">
             <img src={sneakers} alt="Sneakers" />
             <h3>Sneakers</h3>
-          </a>
-          <a className="card">
+          </Link>
+          <Link to="/products" className="card">
             <img src={running} alt="Running shoes" />
             <h3>Running shoes</h3>
-          </a>
-          <a className="card">
+          </Link>
+          <Link to="/products" className="card">
             <img src={newArrivals} alt="Shoes" />
             <h3>New arrivals</h3>
-          </a>
+          </Link>
         </div>
       </section>
 
-      <section className="contact">
+      <section className="contact" id="contact">
         <p>Steg Shoes</p>
         <h2>Find your next favourite pair.</h2>
         <a className="button light" href="mailto:example@example.com">
           Contact us
         </a>
       </section>
-    </main>
+    </>
   );
 };
 
