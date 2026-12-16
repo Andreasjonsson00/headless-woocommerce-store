@@ -1,0 +1,32 @@
+.site-header {
+  height: 76px;
+  width: min(88vw, 1800px);
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: "DM Mono", monospace;
+  font-size: 15px;
+}
+
+.site-header .logo {
+  font-size: 23px;
+  letter-spacing: -0.12em;
+}
+
+.site-header nav {
+  display: flex;
+  gap: 28px;
+}
+
+@media (max-width: 650px) {
+  .site-header {
+    width: 100%;
+    height: 64px;
+    padding: 0 6vw;
+  }
+
+  .site-header nav {
+    gap: 16px;
+  }
+}
