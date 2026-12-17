@@ -1,0 +1,39 @@
+.site-footer {
+  width: min(88vw, 1800px);
+  margin: 0 auto;
+  padding: 28px 0;
+  border-top: 1px solid #c9c9c1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  font: 12px "DM Mono", monospace;
+}
+
+.footer-logo {
+  font-size: 19px;
+  letter-spacing: -0.12em;
+}
+
+.site-footer p {
+  margin: 0;
+  color: #647068;
+}
+
+.site-footer nav {
+  display: flex;
+  gap: 20px;
+}
+
+@media (max-width: 650px) {
+  .site-footer {
+    width: 100%;
+    padding: 24px 6vw;
+    flex-wrap: wrap;
+  }
+
+  .site-footer p {
+    order: 3;
+    width: 100%;
+  }
+}
