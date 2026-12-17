@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import Loader from "../components/Loader";
 import "./Products.css";
 
@@ -12,9 +13,7 @@ function formatPrice(prices) {
 
   return new Intl.NumberFormat(undefined, {
     style: "currency",
-
     currency: prices.currency_code ?? "SEK",
-
     maximumFractionDigits: 0,
   }).format(amount);
 }
@@ -81,9 +80,9 @@ function Products() {
             const image = product.images?.[0];
 
             return (
-              <a
+              <Link
                 className="product-card"
-                href={product.permalink}
+                to={`/products/${product.slug}`}
                 key={product.id}
               >
                 <div className="product-image-wrap">
@@ -100,7 +99,7 @@ function Products() {
                   <h2>{product.name}</h2>
                   <p>{formatPrice(product.prices)}</p>
                 </div>
-              </a>
+              </Link>
             );
           })}
         </div>
