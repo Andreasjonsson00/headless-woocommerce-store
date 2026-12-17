@@ -1,5 +1,6 @@
 .products-page {
   width: min(88vw, 1800px);
+  min-height: calc(100vh - 76px);
   margin: 0 auto;
   padding: 70px 0 120px;
 }
@@ -122,6 +123,7 @@
 @media (max-width: 650px) {
   .products-page {
     width: 100%;
+    min-height: calc(100vh - 64px);
     padding: 52px 6vw 80px;
   }
   .products-heading {
