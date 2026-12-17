@@ -45,11 +45,12 @@ function Product() {
         setStatus("success");
       } catch (error) {
         if (error.name !== "AbortError") setStatus("error");
+      } finally {
+        clearTimeout(timer);
       }
     }
 
     loadProduct();
-    clearTimeout(timer);
     return () => {
       controller.abort();
       clearTimeout(timer);
@@ -58,11 +59,9 @@ function Product() {
 
   if (status === "loading") {
     return (
-      showLoader && (
-        <div className="product-page-message">
-          <Loader label="Loading product" />
-        </div>
-      )
+      <div className="product-page-message">
+        {showLoader && <Loader label="Loading product" />}
+      </div>
     );
   }
 
