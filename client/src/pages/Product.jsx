@@ -84,7 +84,12 @@ function Product() {
       <div className="product-layout">
         <div className="product-main-image">
           {image ? (
-            <img src={image.src} alt={image.alt || product.name} />
+            <img
+              src={image.src}
+              alt={image.alt || product.name}
+              fetchPriority="high"
+              loading="eager"
+            />
           ) : (
             <span>STEG.</span>
           )}
