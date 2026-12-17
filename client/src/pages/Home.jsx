@@ -1,7 +1,6 @@
 import sneakers from "../assets/sneakers.webp";
 import running from "../assets/running-shoes.webp";
 import newArrivals from "../assets/new-arrivals.webp";
-import heroImage from "../assets/hero.webp";
 import "./Home.css";
 import { Link } from "react-router-dom";
 
@@ -9,7 +8,13 @@ const Home = () => {
   return (
     <>
       <section className="hero" id="top">
-        <img className="hero-image" src={heroImage} alt="Falling shoes" />
+        <img
+          className="hero-image"
+          src="/images/hero.webp"
+          alt="Falling shoes"
+          fetchPriority="high"
+          loading="eager"
+        />
         <div>
           <p>Shoes for every step</p>
           <h1>
