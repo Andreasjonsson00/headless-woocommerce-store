@@ -1,0 +1,29 @@
+.loader {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #647068;
+  font: 12px "DM Mono", monospace;
+}
+
+.loader-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #c9c9c1;
+  border-top-color: #26372d;
+  border-radius: 50%;
+  animation: loader-spin 700ms linear infinite;
+}
+
+@keyframes loader-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader-spinner {
+    animation-duration: 1.8s;
+  }
+}

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import Loader from "../components/Loader";
 import "./Products.css";
 
 const PRODUCTS_API = "/wp-json/wc/store/v1/products";
@@ -21,9 +22,13 @@ function formatPrice(prices) {
 function Products() {
   const [products, setProducts] = useState([]);
   const [status, setStatus] = useState("loading");
+  const [showLoader, setShowLoader] = useState(false);
 
   useEffect(() => {
     const controller = new AbortController();
+    const timer = setTimeout(() => {
+      setShowLoader(true);
+    }, 500);
 
     async function loadProducts() {
       try {
@@ -35,15 +40,19 @@ function Products() {
         const data = await response.json();
 
         setProducts(data);
-        console.log(data);
         setStatus("success");
       } catch (error) {
         if (error.name !== "AbortError") setStatus("error");
+      } finally {
+        clearTimeout(timer);
       }
     }
 
     loadProducts();
-    return () => controller.abort();
+    return () => {
+      controller.abort();
+      clearTimeout(timer);
+    };
   }, []);
 
   return (
@@ -54,7 +63,9 @@ function Products() {
       </header>
 
       {status === "loading" && (
-        <p className="products-message">Loading products…</p>
+        <div className="products-message">
+          {showLoader && <Loader label="Loading products" />}
+        </div>
       )}
       {status === "error" && (
         <p className="products-message" role="alert">
