@@ -1,7 +1,101 @@
-const Products = () => {
-  return (
-    <div>Products</div>
-  )
+import { useEffect, useState } from "react";
+import "./Products.css";
+
+const PRODUCTS_API = "/wp-json/wc/store/v1/products";
+
+function formatPrice(prices) {
+  if (!prices?.price) return "Price unavailable";
+
+  const amount =
+    Number(prices.price) / 10 ** Number(prices.currency_minor_unit ?? 2);
+
+  return new Intl.NumberFormat(undefined, {
+    style: "currency",
+
+    currency: prices.currency_code ?? "SEK",
+
+    maximumFractionDigits: 0,
+  }).format(amount);
 }
 
-export default Products
+function Products() {
+  const [products, setProducts] = useState([]);
+  const [status, setStatus] = useState("loading");
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function loadProducts() {
+      try {
+        const response = await fetch(PRODUCTS_API, {
+          signal: controller.signal,
+        });
+        if (!response.ok) throw new Error("Could not load products");
+
+        const data = await response.json();
+
+        setProducts(data);
+        console.log(data);
+        setStatus("success");
+      } catch (error) {
+        if (error.name !== "AbortError") setStatus("error");
+      }
+    }
+
+    loadProducts();
+    return () => controller.abort();
+  }, []);
+
+  return (
+    <section className="products-page">
+      <header className="products-heading">
+        <p>Our collection</p>
+        <h1>Find your next step.</h1>
+      </header>
+
+      {status === "loading" && (
+        <p className="products-message">Loading products…</p>
+      )}
+      {status === "error" && (
+        <p className="products-message" role="alert">
+          We could not load the products. Please try again later.
+        </p>
+      )}
+      {status === "success" && products.length === 0 && (
+        <p className="products-message">No products are available right now.</p>
+      )}
+      {status === "success" && products.length > 0 && (
+        <div className="product-grid">
+          {products.map((product) => {
+            const image = product.images?.[0];
+
+            return (
+              <a
+                className="product-card"
+                href={product.permalink}
+                key={product.id}
+              >
+                <div className="product-image-wrap">
+                  {image ? (
+                    <img src={image.src} alt={image.alt || product.name} />
+                  ) : (
+                    <div className="product-image-placeholder">STEG.</div>
+                  )}
+                  {!product.is_in_stock && (
+                    <span className="sold-out">Sold out</span>
+                  )}
+                </div>
+                <div className="product-details">
+                  <h2>{product.name}</h2>
+                  <p>{formatPrice(product.prices)}</p>
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      )}
+    </section>
+  );
+}
+
+export default Products;
