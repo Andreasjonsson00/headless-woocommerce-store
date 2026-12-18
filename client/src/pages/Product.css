@@ -73,6 +73,32 @@
 .stock-status.is-sold-out {
   color: #9d4036;
 }
+.add-to-cart {
+  margin-top: 8px;
+  padding: 15px 25px;
+  border: 0;
+  border-radius: 30px;
+  background: #26372d;
+  color: #f4f2ec;
+  font:
+    11px "DM Mono",
+    monospace;
+  cursor: pointer;
+}
+.add-to-cart:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+.cart-feedback {
+  margin: 12px 0 0;
+  color: #32623a;
+  font:
+    12px "DM Mono",
+    monospace;
+}
+.cart-feedback.is-error {
+  color: #9d4036;
+}
 
 .product-page-message {
   min-height: 100vh;

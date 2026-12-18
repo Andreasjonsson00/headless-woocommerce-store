@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import Loader from "../components/Loader";
+import { useCart } from "../context/cart";
 import "./Product.css";
 
 const PRODUCTS_API = "/wp-json/wc/store/v1/products";
@@ -23,6 +24,8 @@ function Product() {
   const [product, setProduct] = useState(null);
   const [status, setStatus] = useState("loading");
   const [showLoader, setShowLoader] = useState(false);
+  const [addStatus, setAddStatus] = useState("idle");
+  const { addItem, isUpdating } = useCart();
 
   useEffect(() => {
     const controller = new AbortController();
@@ -76,6 +79,17 @@ function Product() {
 
   const image = product.images?.[0];
 
+  async function handleAddToCart() {
+    setAddStatus("idle");
+
+    try {
+      await addItem(product.id);
+      setAddStatus("success");
+    } catch {
+      setAddStatus("error");
+    }
+  }
+
   return (
     <article className="product-page">
       <Link className="back-link" to="/products">
@@ -113,6 +127,19 @@ function Product() {
           >
             {product.is_in_stock ? "In stock" : "Sold out"}
           </p>
+          <button
+            className="add-to-cart"
+            type="button"
+            disabled={!product.is_in_stock || isUpdating}
+            onClick={handleAddToCart}
+          >
+            {isUpdating ? "Adding…" : "Add to cart"}
+          </button>
+          {addStatus === "error" && (
+            <p className="cart-feedback is-error" role="alert">
+              Could not add this product.
+            </p>
+          )}
         </div>
       </div>
     </article>
