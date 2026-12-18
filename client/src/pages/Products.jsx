@@ -1,22 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Loader from "../components/Loader";
+import { formatPrice } from "../utils/formatPrice";
 import "./Products.css";
 
 const PRODUCTS_API = "/wp-json/wc/store/v1/products";
-
-function formatPrice(prices) {
-  if (!prices?.price) return "Price unavailable";
-
-  const amount =
-    Number(prices.price) / 10 ** Number(prices.currency_minor_unit ?? 2);
-
-  return new Intl.NumberFormat(undefined, {
-    style: "currency",
-    currency: prices.currency_code ?? "SEK",
-    maximumFractionDigits: 0,
-  }).format(amount);
-}
 
 function Products() {
   const [products, setProducts] = useState([]);
@@ -97,7 +85,7 @@ function Products() {
                 </div>
                 <div className="product-details">
                   <h2>{product.name}</h2>
-                  <p>{formatPrice(product.prices)}</p>
+                  <p>{formatPrice(product.prices?.price, product.prices, "Price unavailable")}</p>
                 </div>
               </Link>
             );

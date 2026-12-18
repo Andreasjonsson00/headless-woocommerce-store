@@ -1,20 +1,8 @@
 import { Link } from "react-router-dom";
 import Loader from "../components/Loader";
 import { useCart } from "../context/cart";
+import { formatPrice } from "../utils/formatPrice";
 import "./Cart.css";
-
-function formatPrice(amount, currency) {
-  if (amount === undefined || amount === null) return "—";
-
-  const value =
-    Number(amount) / 10 ** Number(currency?.currency_minor_unit ?? 2);
-
-  return new Intl.NumberFormat(undefined, {
-    style: "currency",
-    currency: currency?.currency_code ?? "SEK",
-    maximumFractionDigits: 0,
-  }).format(value);
-}
 
 function getProductSlug(item) {
   const path = item.permalink?.split("?")[0].replace(/\/$/, "");
