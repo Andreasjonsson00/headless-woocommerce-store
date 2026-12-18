@@ -3,6 +3,7 @@ import Home from "./pages/Home";
 import Header from "./components/Header";
 import Products from "./pages/Products";
 import Product from "./pages/Product";
+import Cart from "./pages/Cart";
 import Footer from "./components/Footer";
 
 function App() {
@@ -16,6 +17,7 @@ function App() {
 
           <Route path="/products" element={<Products />} />
           <Route path="/products/:slug" element={<Product />} />
+          <Route path="/cart" element={<Cart />} />
         </Routes>
       </main>
 

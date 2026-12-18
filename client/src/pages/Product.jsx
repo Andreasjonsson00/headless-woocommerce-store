@@ -1,28 +1,19 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import Loader from "../components/Loader";
+import { useCart } from "../context/cart";
+import { formatPrice } from "../utils/formatPrice";
 import "./Product.css";
 
 const PRODUCTS_API = "/wp-json/wc/store/v1/products";
-
-function formatPrice(prices) {
-  if (!prices?.price) return "Price unavailable";
-
-  const amount =
-    Number(prices.price) / 10 ** Number(prices.currency_minor_unit ?? 2);
-
-  return new Intl.NumberFormat(undefined, {
-    style: "currency",
-    currency: prices.currency_code ?? "SEK",
-    maximumFractionDigits: 0,
-  }).format(amount);
-}
 
 function Product() {
   const { slug } = useParams();
   const [product, setProduct] = useState(null);
   const [status, setStatus] = useState("loading");
   const [showLoader, setShowLoader] = useState(false);
+  const [addStatus, setAddStatus] = useState("idle");
+  const { addItem, isUpdating } = useCart();
 
   useEffect(() => {
     const controller = new AbortController();
@@ -76,6 +67,17 @@ function Product() {
 
   const image = product.images?.[0];
 
+  async function handleAddToCart() {
+    setAddStatus("idle");
+
+    try {
+      await addItem(product.id);
+      setAddStatus("success");
+    } catch {
+      setAddStatus("error");
+    }
+  }
+
   return (
     <article className="product-page">
       <Link className="back-link" to="/products">
@@ -99,7 +101,7 @@ function Product() {
             {product.categories?.[0]?.name || "Shoes"}
           </p>
           <h1>{product.name}</h1>
-          <p className="product-price">{formatPrice(product.prices)}</p>
+          <p className="product-price">{formatPrice(product.prices?.price, product.prices, "Price unavailable")}</p>
           {product.description && (
             <div
               className="product-description"
@@ -113,6 +115,19 @@ function Product() {
           >
             {product.is_in_stock ? "In stock" : "Sold out"}
           </p>
+          <button
+            className="add-to-cart"
+            type="button"
+            disabled={!product.is_in_stock || isUpdating}
+            onClick={handleAddToCart}
+          >
+            {isUpdating ? "Adding…" : "Add to cart"}
+          </button>
+          {addStatus === "error" && (
+            <p className="cart-feedback is-error" role="alert">
+              Could not add this product.
+            </p>
+          )}
         </div>
       </div>
     </article>
