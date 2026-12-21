@@ -79,6 +79,32 @@ function CartProvider({ children }) {
     [saveCart],
   );
 
+  const checkout = useCallback(async (checkoutData) => {
+    const headers = { "Content-Type": "application/json" };
+
+    if (authHeaders.current.nonce) headers.Nonce = authHeaders.current.nonce;
+    if (authHeaders.current.cartToken)
+      headers["Cart-Token"] = authHeaders.current.cartToken;
+
+    const response = await fetch("/wp-json/wc/store/v1/checkout", {
+      method: "POST",
+      credentials: "include",
+      headers,
+      body: JSON.stringify(checkoutData),
+    });
+
+    const payload = await response.json().catch(() => null);
+
+    if (!response.ok) {
+      throw new Error(
+        payload?.message ||
+          "Checkout could not be completed. Please try again.",
+      );
+    }
+
+    return payload;
+  }, []);
+
   const value = {
     cart,
     status,
@@ -89,6 +115,7 @@ function CartProvider({ children }) {
     addItem: (id, quantity = 1) => updateCart("add-item", { id, quantity }),
     updateItem: (key, quantity) => updateCart("update-item", { key, quantity }),
     removeItem: (key) => updateCart("remove-item", { key }),
+    checkout,
   };
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
