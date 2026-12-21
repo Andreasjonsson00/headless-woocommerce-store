@@ -81,7 +81,11 @@ function Cart() {
                 </div>
                 <div className="cart-item-details">
                   <h2>
-                    {productPath ? <Link to={productPath}>{item.name}</Link> : item.name}
+                    {productPath ? (
+                      <Link to={productPath}>{item.name}</Link>
+                    ) : (
+                      item.name
+                    )}
                   </h2>
                   <p>{formatPrice(item.prices?.price, item.prices)}</p>
                   <div
@@ -134,9 +138,9 @@ function Cart() {
             Total{" "}
             <span>{formatPrice(cart.totals?.total_price, cart.totals)}</span>
           </p>
-          <button className="button" type="button">
+          <Link className="button" to="/checkout">
             Checkout
-          </button>
+          </Link>
         </aside>
       </div>
     </section>

@@ -1,0 +1,142 @@
+.checkout-page {
+  width: min(88vw, 1300px);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 70px 0 120px;
+}
+
+.checkout-heading {
+  margin-bottom: 48px;
+}
+.checkout-heading p,
+.checkout-success > p {
+  margin: 0;
+  font:
+    12px "DM Mono",
+    monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.checkout-heading h1 {
+  margin: 16px 0 0;
+}
+.checkout-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(270px, 0.35fr);
+  gap: clamp(32px, 7vw, 110px);
+  align-items: start;
+}
+.checkout-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.checkout-fields label {
+  display: grid;
+  gap: 8px;
+  font:
+    11px "DM Mono",
+    monospace;
+  text-transform: uppercase;
+}
+.checkout-fields label span {
+  color: #647068;
+}
+.checkout-fields input,
+.checkout-fields select {
+  width: 100%;
+  border: 1px solid #c9c9c1;
+  border-radius: 0;
+  background: transparent;
+  padding: 13px;
+  color: inherit;
+  font:
+    14px Manrope,
+    sans-serif;
+}
+.stripe-card {
+  width: 100%;
+  border: 1px solid #c9c9c1;
+  padding: 15px 13px;
+  background: transparent;
+}
+.checkout-wide {
+  grid-column: span 2;
+}
+.checkout-summary {
+  border-top: 2px solid #26372d;
+  padding-top: 20px;
+}
+.checkout-summary h2 {
+  margin: 0 0 22px;
+  font:
+    24px "Instrument Serif",
+    Georgia,
+    serif;
+}
+.checkout-summary p {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin: 0 0 15px;
+  font:
+    12px "DM Mono",
+    monospace;
+}
+.checkout-summary .checkout-total {
+  margin-top: 26px;
+  padding-top: 16px;
+  border-top: 1px solid #c9c9c1;
+  font-size: 14px;
+}
+.checkout-submit {
+  margin-top: 30px;
+  border: 0;
+  background: #26372d;
+  color: #f4f2ec;
+  cursor: pointer;
+}
+.checkout-error {
+  margin: 24px 0 0;
+  color: #9d4036;
+  font:
+    12px "DM Mono",
+    monospace;
+}
+.checkout-message,
+.checkout-success {
+  min-height: 100vh;
+  display: grid;
+  place-content: center;
+}
+.checkout-success {
+  gap: 20px;
+  text-align: center;
+}
+.checkout-success h1 {
+  margin: 0;
+}
+.checkout-success > span {
+  font:
+    12px "DM Mono",
+    monospace;
+}
+.checkout-success .button {
+  justify-self: center;
+}
+
+@media (max-width: 650px) {
+  .checkout-page {
+    width: 100%;
+    padding: 52px 6vw 80px;
+  }
+  .checkout-layout {
+    grid-template-columns: 1fr;
+  }
+  .checkout-fields {
+    grid-template-columns: 1fr;
+  }
+  .checkout-wide {
+    grid-column: auto;
+  }
+}
