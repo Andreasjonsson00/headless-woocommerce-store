@@ -1,4 +1,6 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 import Home from "./pages/Home";
 import Header from "./components/Header";
 import Products from "./pages/Products";
@@ -24,6 +26,7 @@ function App() {
       </main>
 
       <Footer />
+      <ToastContainer className="site-toast-container" toastClassName="site-toast" position="top-right" autoClose={3000} />
     </BrowserRouter>
   );
 }
