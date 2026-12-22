@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import { toast } from "react-toastify";
 import Loader from "../components/Loader";
 import { useCart } from "../context/cart";
 import { formatPrice } from "../utils/formatPrice";
@@ -73,6 +74,7 @@ function Product() {
     try {
       await addItem(product.id);
       setAddStatus("success");
+      toast.success(`${product.name} added to your cart.`);
     } catch {
       setAddStatus("error");
     }
