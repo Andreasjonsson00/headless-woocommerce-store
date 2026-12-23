@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   CardElement,
   Elements,
@@ -83,11 +83,17 @@ function StripeCheckoutForm({ form, updateField, checkout, onSuccess }) {
       const paymentResult = result.payment_result;
       if (paymentResult?.payment_status === "failure")
         throw new Error("The payment was declined. Please try another card.");
+      // Stripe may still require authentication before the order is paid.
+      const paid = ["processing", "completed"].includes(result.status);
+      if (paid || (paymentResult?.payment_status === "success" && !paymentResult.redirect_url)) {
+        onSuccess(result);
+        return;
+      }
       if (paymentResult?.redirect_url) {
         window.location.assign(paymentResult.redirect_url);
         return;
       }
-      onSuccess(result);
+      throw new Error("Payment could not be confirmed. Please check your order before retrying.");
     } catch (requestError) {
       setError(requestError.message);
     } finally {
@@ -193,9 +199,18 @@ function StripeCheckoutForm({ form, updateField, checkout, onSuccess }) {
 }
 
 function Checkout() {
-  const { cart, status, checkout } = useCart();
+  const { cart, status, checkout, getCart } = useCart();
   const [form, setForm] = useState(initialForm);
-  const [order, setOrder] = useState(null);
+  const navigate = useNavigate();
+
+  const handleSuccess = (order) => {
+    navigate("/order-confirmation", {
+      replace: true,
+      state: { confirmed: true, orderId: order.order_id || order.order?.id },
+    });
+    getCart();
+  };
+
   const updateField = (event) =>
     setForm((current) => ({
       ...current,
@@ -208,21 +223,6 @@ function Checkout() {
         <Loader label="Loading checkout" />
       </div>
     );
-  if (order) {
-    const orderId = order.order_id || order.order?.id;
-    return (
-      <section className="checkout-page checkout-success">
-        <p>Order confirmed</p>
-        <h1>Thank you.</h1>
-        <span>
-          {orderId ? `Order #${orderId}` : "Your order has been received."}
-        </span>
-        <Link className="button" to="/products">
-          Continue shopping
-        </Link>
-      </section>
-    );
-  }
   if (!cart?.items?.length)
     return (
       <section className="checkout-page checkout-success">
@@ -245,7 +245,7 @@ function Checkout() {
             form={form}
             updateField={updateField}
             checkout={checkout}
-            onSuccess={setOrder}
+            onSuccess={handleSuccess}
           />
         </Elements>
         <aside className="checkout-summary">

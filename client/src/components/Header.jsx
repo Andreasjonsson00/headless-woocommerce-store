@@ -13,7 +13,6 @@ function Header() {
 
       <nav aria-label="Main navigation">
         <Link to="/products">Shop</Link>
-        <Link to="/contact">Contact</Link>
       </nav>
 
       <Link className="cart" to="/cart" aria-label={`Shopping cart, ${itemCount} items`}>
