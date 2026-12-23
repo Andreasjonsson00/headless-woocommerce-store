@@ -50,7 +50,8 @@ em {
     monospace;
 }
 
-.site-toast-container {
+.Toastify__toast-container.site-toast-container {
+  top: 92px;
   --toastify-color-success: #26372d;
   --toastify-color-progress-success: #647068;
   width: min(360px, calc(100vw - 32px));
@@ -63,7 +64,9 @@ em {
   background: #f4f2ec;
   color: #233027;
   box-shadow: 0 8px 28px rgb(35 48 39 / 12%);
-  font: 12px / 1.6 "DM Mono", monospace;
+  font:
+    12px / 1.6 "DM Mono",
+    monospace;
 }
 
 .site-toast-container .Toastify__close-button {
@@ -71,12 +74,15 @@ em {
   opacity: 0.65;
 }
 
+@media (max-width: 650px) {
+  .Toastify__toast-container.site-toast-container {
+    top: 80px;
+  }
+}
+
 @media (max-width: 480px) {
-  .site-toast-container {
-    top: 16px;
+  .Toastify__toast-container.site-toast-container {
     right: 16px;
     left: auto;
   }
 }
-
-
