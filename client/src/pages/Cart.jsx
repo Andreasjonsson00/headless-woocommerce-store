@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { useState } from "react";
 import Loader from "../components/Loader";
 import { useCart } from "../context/cart";
 import { formatPrice } from "../utils/formatPrice";
@@ -10,7 +11,40 @@ function getProductSlug(item) {
 }
 
 function Cart() {
-  const { cart, status, error, isUpdating, updateItem, removeItem } = useCart();
+  const {
+    cart,
+    status,
+    error,
+    isUpdating,
+    updateItem,
+    removeItem,
+    applyCoupon,
+    removeCoupon,
+  } = useCart();
+  const [couponCode, setCouponCode] = useState("");
+  const [couponError, setCouponError] = useState("");
+
+  async function handleCoupon(event) {
+    event.preventDefault();
+    const code = couponCode.trim();
+    if (!code) return;
+    setCouponError("");
+    try {
+      await applyCoupon(code);
+      setCouponCode("");
+    } catch (requestError) {
+      setCouponError(requestError.message);
+    }
+  }
+
+  async function handleRemoveCoupon(code) {
+    setCouponError("");
+    try {
+      await removeCoupon(code);
+    } catch (requestError) {
+      setCouponError(requestError.message);
+    }
+  }
 
   if (status === "loading") {
     return (
@@ -126,6 +160,38 @@ function Cart() {
         </div>
 
         <aside className="cart-summary">
+          <form className="coupon-form" onSubmit={handleCoupon}>
+            <label htmlFor="coupon-code">Discount code</label>
+            <div className="coupon-input">
+              <input
+                id="coupon-code"
+                value={couponCode}
+                onChange={(event) => setCouponCode(event.target.value)}
+                placeholder="Enter code"
+                required
+              />
+              <button type="submit" disabled={isUpdating || !couponCode.trim()}>
+                Apply
+              </button>
+            </div>
+          </form>
+          {couponError && (
+            <p className="coupon-error" role="alert">
+              {couponError}
+            </p>
+          )}
+          {(cart.coupons ?? []).map((coupon) => (
+            <p className="coupon-applied" key={coupon.code}>
+              <span>{coupon.code}</span>
+              <button
+                type="button"
+                disabled={isUpdating}
+                onClick={() => handleRemoveCoupon(coupon.code)}
+              >
+                Remove
+              </button>
+            </p>
+          ))}
           <p>
             Subtotal{" "}
             <span>{formatPrice(cart.totals?.total_items, cart.totals)}</span>
@@ -134,6 +200,14 @@ function Cart() {
             Shipping{" "}
             <span>{formatPrice(cart.totals?.total_shipping, cart.totals)}</span>
           </p>
+          {Number(cart.totals?.total_discount) > 0 && (
+            <p>
+              Discount{" "}
+              <span>
+                −{formatPrice(cart.totals.total_discount, cart.totals)}
+              </span>
+            </p>
+          )}
           <p className="cart-total">
             Total{" "}
             <span>{formatPrice(cart.totals?.total_price, cart.totals)}</span>
