@@ -16,12 +16,12 @@ I WordPress admin hanterar du produkter, priser, lagersaldon, rabattkoder och or
 
 ## Projektstruktur
 
-| `client/src/App.jsx` | Definierar butikens sidvägar med React Router. |
-| `client/src/pages/` | Startsida, produktlista, produktsida, varukorg, kassa och orderbekräftelse. |
-| `client/src/components/` | Återanvändbara komponenter för sidhuvud, sidfot och laddningsindikator. |
-| `client/src/context/` | Delar varukorgen mellan sidorna och hanterar API-anrop för varukorg, rabattkoder och kassa. |
-| `client/src/utils/` | Hjälpfunktion för att formatera priser. |
-| `client/vercel.json` | Hanterar sidvägar och vidarebefordrar API-anrop till WordPress. |
-| `docker-compose.yml` | Konfigurerar WordPress, MySQL och phpMyAdmin för lokal utveckling. |
+- `client/src/App.jsx` - Definierar butikens sidvägar med React Router.
+- `client/src/pages/` - Startsida, produktlista, produktsida, varukorg, kassa och orderbekräftelse.
+- `client/src/components/` - Återanvändbara komponenter för sidhuvud, sidfot och laddningsindikator.
+- `client/src/context/` - Delar varukorgen mellan sidorna och hanterar API-anrop för varukorg, rabattkoder och kassa.
+- `client/src/utils/` - Hjälpfunktion för att formatera priser.
+- `client/vercel.json` - Hanterar sidvägar och vidarebefordrar API-anrop till WordPress.
+- `docker-compose.yml` - Konfigurerar WordPress, MySQL och phpMyAdmin för lokal utveckling.
 
 React-appen körs på Vercel. WordPress och MySQL körs i Docker på en Ubuntu-server hos Oracle Cloud.
