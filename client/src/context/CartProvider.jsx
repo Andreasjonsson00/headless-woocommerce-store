@@ -18,7 +18,10 @@ function CartProvider({ children }) {
   const authHeaders = useRef({ nonce: null, cartToken: null });
 
   const saveCart = useCallback(async (response) => {
-    if (!response.ok) throw new Error("Cart request failed");
+    if (!response.ok) {
+      const payload = await response.json().catch(() => null);
+      throw new Error(payload?.message || "Cart request failed");
+    }
 
     const headers = readCartHeaders(response);
     authHeaders.current = {
@@ -49,7 +52,7 @@ function CartProvider({ children }) {
   }, [getCart]);
 
   const updateCart = useCallback(
-    async (endpoint, body) => {
+    async (endpoint, body, showCartError = true) => {
       setIsUpdating(true);
       setError(null);
 
@@ -69,9 +72,10 @@ function CartProvider({ children }) {
             body: JSON.stringify(body),
           }),
         );
-      } catch {
-        setError("Could not update your cart. Please try again.");
-        throw new Error("Cart request failed");
+      } catch (requestError) {
+        if (showCartError)
+          setError("Could not update your cart. Please try again.");
+        throw requestError;
       } finally {
         setIsUpdating(false);
       }
@@ -115,6 +119,8 @@ function CartProvider({ children }) {
     addItem: (id, quantity = 1) => updateCart("add-item", { id, quantity }),
     updateItem: (key, quantity) => updateCart("update-item", { key, quantity }),
     removeItem: (key) => updateCart("remove-item", { key }),
+    applyCoupon: (code) => updateCart("apply-coupon", { code }, false),
+    removeCoupon: (code) => updateCart("remove-coupon", { code }, false),
     checkout,
   };
 

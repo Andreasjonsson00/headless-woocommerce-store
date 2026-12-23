@@ -102,6 +102,50 @@
   padding: 22px 0;
   border-top: 2px solid #26372d;
 }
+.coupon-form {
+  margin-bottom: 20px;
+  font:
+    12px "DM Mono",
+    monospace;
+}
+.coupon-form label {
+  display: block;
+  margin-bottom: 8px;
+}
+.coupon-input {
+  display: flex;
+}
+.coupon-input input {
+  min-width: 0;
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #c9c9c1;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+.coupon-input button {
+  padding: 10px 14px;
+  border: 0;
+  background: #26372d;
+  color: #f4f2ec;
+  font: inherit;
+  cursor: pointer;
+}
+.cart-summary .coupon-error {
+  display: block;
+  color: #9d4036;
+  line-height: 1.5;
+}
+.coupon-applied button {
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: transparent;
+  color: #647068;
+  font: inherit;
+  cursor: pointer;
+}
 .cart-summary p {
   display: flex;
   justify-content: space-between;
