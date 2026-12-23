@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useLayoutEffect, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import Loader from "../components/Loader";
 import { formatPrice } from "../utils/formatPrice";
 import "./Products.css";
@@ -7,9 +7,14 @@ import "./Products.css";
 const PRODUCTS_API = "/wp-json/wc/store/v1/products";
 
 function Products() {
+  const { key } = useLocation();
   const [products, setProducts] = useState([]);
   const [status, setStatus] = useState("loading");
   const [showLoader, setShowLoader] = useState(false);
+
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [key]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -85,7 +90,13 @@ function Products() {
                 </div>
                 <div className="product-details">
                   <h2>{product.name}</h2>
-                  <p>{formatPrice(product.prices?.price, product.prices, "Price unavailable")}</p>
+                  <p>
+                    {formatPrice(
+                      product.prices?.price,
+                      product.prices,
+                      "Price unavailable",
+                    )}
+                  </p>
                 </div>
               </Link>
             );
